@@ -24,6 +24,11 @@ public class MessageController {
         return messageService.getMessageById(id);
     }
 
+    @GetMapping("/last")
+    public Message getLastMessage() {
+        return messageService.getLastMessage();
+    }
+
     @PostMapping
     public Message addMessage(@RequestBody Message message) {
         return messageService.postMessage(message);

@@ -25,6 +25,13 @@ public class MessageService {
         });
     }
 
+    public Message getLastMessage() {
+
+        return messageRepository.findFirstByOrderByIdDesc().orElseThrow(() -> {
+            return new RuntimeException("Message not found");
+        });
+    }
+
     @Transactional
     public Message postMessage(Message message) {
         return messageRepository.save(message);
