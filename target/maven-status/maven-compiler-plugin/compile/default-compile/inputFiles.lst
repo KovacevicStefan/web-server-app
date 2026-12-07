@@ -1,0 +1,13 @@
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/ExcerciseApplication.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/config/CorsConfig.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/controller/ImageController.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/controller/MessageController.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/exception/ErrorBody.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/exception/GlobalExceptionHandler.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/exception/ResourceNotFoundException.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/model/Image.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/model/Message.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/repository/ImageRepository.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/repository/MessageRepository.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/service/ImageService.java
+/home/stepex/Desktop/Excercise/web-server-app/src/main/java/com/test/webServerApp/service/MessageService.java
