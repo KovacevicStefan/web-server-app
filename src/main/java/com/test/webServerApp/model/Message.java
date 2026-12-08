@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "Message", schema = "public")
-@NamedQuery(name="Message.findAll", query="SELECT m FROM Message m")
+@NamedQuery(name = "Message.findAll", query = "SELECT m FROM Message m")
 public class Message {
 
     @Id
@@ -19,6 +19,8 @@ public class Message {
     @GeneratedValue(strategy=GenerationType.SEQUENCE, generator="MESSAGE_ID_GENERATOR")
     private Long id;
     private String heading;
+
+    @Column(length = 5000)
     private String description;
 
     @Column(name="creation_date")

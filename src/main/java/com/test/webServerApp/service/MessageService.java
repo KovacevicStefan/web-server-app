@@ -6,6 +6,8 @@ import com.test.webServerApp.repository.MessageRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -34,6 +36,9 @@ public class MessageService {
 
     @Transactional
     public Message postMessage(Message message) {
+        if (message.getCreationDate() == null) {
+            message.setCreationDate(LocalDateTime.now());
+        }
         return messageRepository.save(message);
     }
 
