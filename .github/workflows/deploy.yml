@@ -66,6 +66,7 @@
             CONTAINER_NAME="web-server-app"
             NETWORK_NAME="backend-network"
             HOST_PORT="127.0.0.1:8081:8080"
+            IMAGE_DIRECTORY="/var/www/site-images"
             
             cleanup() {
               rm -f "$ARCHIVE"
@@ -100,6 +101,11 @@
             
             if ! docker network inspect "$NETWORK_NAME" >/dev/null 2>&1; then
               echo "Docker network does not exist: $NETWORK_NAME"
+              exit 1
+            fi
+
+            if [ ! -d "$IMAGE_DIRECTORY" ]; then
+              echo "Image directory does not exist: $IMAGE_DIRECTORY"
               exit 1
             fi
             
@@ -139,6 +145,8 @@
               --restart unless-stopped \
               --network "$NETWORK_NAME" \
               --env-file "$ENV_FILE" \
+              -e IMAGE_UPLOAD_DIR="$IMAGE_DIRECTORY" \
+              --mount "type=bind,source=$IMAGE_DIRECTORY,target=$IMAGE_DIRECTORY" \
               -p "$HOST_PORT" \
               "$IMAGE"
             
@@ -166,6 +174,8 @@
               --restart unless-stopped \
               --network "$NETWORK_NAME" \
               --env-file "$ENV_FILE" \
+              -e IMAGE_UPLOAD_DIR="$IMAGE_DIRECTORY" \
+              --mount "type=bind,source=$IMAGE_DIRECTORY,target=$IMAGE_DIRECTORY" \
               -p "$HOST_PORT" \
               "$PREVIOUS_IMAGE"
             
