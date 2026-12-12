@@ -20,7 +20,7 @@ public class MessageService {
 
     private final MessageRepository messageRepository;
     private final EmailService emailService;
-    private final String[] emails = { "kovacevic-stefan@hotmail.com", "sakiugrinovic@gmail.com" };
+    private static final String[] emails = { "kovacevic-stefan@hotmail.com", "sakiugrinovic@gmail.com" };
 
     public List<Message> getAllMessages() {
         return messageRepository.findAll();
@@ -49,7 +49,7 @@ public class MessageService {
         try {
             emailService.sendEmail(new Email(String.join(", ", emails), null, message.getHeading()));
         } catch (MessagingException e) {
-            System.out.println("Doslo je do greske prilikoom slanja mejla");
+            e.printStackTrace();
         }
 
         return messageRepository.save(message);
