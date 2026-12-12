@@ -1,8 +1,11 @@
 package com.test.webServerApp.service;
 
+import com.test.webServerApp.email.Email;
+import com.test.webServerApp.email.EmailService;
 import com.test.webServerApp.exception.ResourceNotFoundException;
 import com.test.webServerApp.model.Message;
 import com.test.webServerApp.repository.MessageRepository;
+import jakarta.mail.MessagingException;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,6 +18,7 @@ import java.util.List;
 public class MessageService {
 
     private final MessageRepository messageRepository;
+    private final EmailService emailService;
 
     public List<Message> getAllMessages() {
         return messageRepository.findAll();
@@ -39,6 +43,13 @@ public class MessageService {
         if (message.getCreationDate() == null) {
             message.setCreationDate(LocalDateTime.now());
         }
+
+        try {
+            emailService.sendEmail(new Email("kovacevic-stefan@hotmail.com", null, "test"));
+        } catch (MessagingException e) {
+            System.out.println("Doslo je do greske prilikoom slanja mejla");
+        }
+
         return messageRepository.save(message);
     }
 
