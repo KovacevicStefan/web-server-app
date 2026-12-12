@@ -28,8 +28,12 @@ public class EmailService {
         MimeMessage message = emailSender.createMimeMessage();
 
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-        helper.setFrom(from);
         helper.setTo(email.to());
+
+        if (email.cc() != null && email.cc().length > 0) {
+            helper.setCc(email.cc());
+        }
+
         helper.setSubject(email.subject());
         helper.setText(generateEmail(email), true);
 

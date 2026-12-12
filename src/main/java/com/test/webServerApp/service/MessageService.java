@@ -20,7 +20,10 @@ public class MessageService {
 
     private final MessageRepository messageRepository;
     private final EmailService emailService;
-    private static final String[] emails = { "kovacevic-stefan@hotmail.com", "sakiugrinovic@gmail.com" };
+    private static final String[] EMAILS = {
+            "kovacevic-stefan@hotmail.com",
+            "sakiugrinovic@gmail.com"
+    };
 
     public List<Message> getAllMessages() {
         return messageRepository.findAll();
@@ -47,7 +50,7 @@ public class MessageService {
         }
 
         try {
-            emailService.sendEmail(new Email(String.join(", ", emails), null, message.getHeading()));
+            emailService.sendEmail(new Email(EMAILS, null, message.getHeading()));
         } catch (MessagingException e) {
             e.printStackTrace();
         }
