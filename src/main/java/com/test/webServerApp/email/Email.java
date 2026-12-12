@@ -5,7 +5,4 @@ public record Email(
         String cc,
         String subject
 ) {
-    public String getEmailText() {
-        return "";
-    }
 }

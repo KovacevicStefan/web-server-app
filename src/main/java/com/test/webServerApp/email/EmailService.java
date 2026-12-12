@@ -11,16 +11,25 @@ import org.thymeleaf.context.Context;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 
 @Service
-@AllArgsConstructor
 public class EmailService {
 
     private final JavaMailSender emailSender;
     private final SpringTemplateEngine templateEngine;
+    private final String from;
+
+    public EmailService(JavaMailSender emailSender,
+            SpringTemplateEngine templateEngine,
+            @Value("${app.smtp.from}") String from) {
+        this.emailSender = emailSender;
+        this.from = from;
+        this.templateEngine = templateEngine;
+    }
 
     public void sendEmail(Email email) throws MessagingException {
         MimeMessage message = emailSender.createMimeMessage();
 
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+        helper.setFrom(from);
         helper.setTo(email.to());
         helper.setSubject(email.subject());
         helper.setText(generateEmail(email), true);
