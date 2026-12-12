@@ -17,17 +17,10 @@ public class EmailService {
     private final JavaMailSender emailSender;
     private final SpringTemplateEngine templateEngine;
 
-    @Value("app.smtp.from")
-    private final String from;
-
     public void sendEmail(Email email) throws MessagingException {
         MimeMessage message = emailSender.createMimeMessage();
 
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-
-        System.out.println(from);
-
-        helper.setFrom(from);
         helper.setTo(email.to());
         helper.setSubject(email.subject());
         helper.setText(generateEmail(email), true);
