@@ -20,10 +20,6 @@ public class MessageService {
 
     private final MessageRepository messageRepository;
     private final EmailService emailService;
-    private static final String[] EMAILS = {
-            "kovacevic-stefan@hotmail.com",
-            "sakiugrinovic@gmail.com"
-    };
 
     public List<Message> getAllMessages() {
         return messageRepository.findAll();
