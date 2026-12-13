@@ -119,8 +119,8 @@
             
             if docker inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
               PREVIOUS_CONTAINER="$CONTAINER_NAME"
-            elif docker inspect excercise-api >/dev/null 2>&1; then
-              PREVIOUS_CONTAINER="excercise-api"
+            elif docker inspect web-server-app >/dev/null 2>&1; then
+              PREVIOUS_CONTAINER="web-server-app"
             fi
             
             if [ -n "$PREVIOUS_CONTAINER" ]; then

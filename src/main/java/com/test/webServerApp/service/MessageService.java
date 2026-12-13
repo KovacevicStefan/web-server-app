@@ -50,7 +50,7 @@ public class MessageService {
         }
 
         try {
-            emailService.sendEmail(new Email(EMAILS, null, message.getHeading()));
+            emailService.sendNotificationEmail();
         } catch (MessagingException e) {
             e.printStackTrace();
         }
