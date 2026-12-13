@@ -39,7 +39,7 @@ public class MessageService {
     public Message getLastMessage() {
 
         return messageRepository.findFirstByOrderByIdDesc().orElseThrow(() -> {
-            return new RuntimeException("Message not found");
+            return new ResourceNotFoundException("Message not found");
         });
     }
 
@@ -49,13 +49,15 @@ public class MessageService {
             message.setCreationDate(LocalDateTime.now());
         }
 
+        Message savedMessage = messageRepository.save(message);
+
         try {
             emailService.sendNotificationEmail();
         } catch (MessagingException e) {
             e.printStackTrace();
         }
 
-        return messageRepository.save(message);
+        return savedMessage;
     }
 
 }
