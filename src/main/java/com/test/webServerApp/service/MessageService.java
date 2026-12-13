@@ -56,4 +56,12 @@ public class MessageService {
         return savedMessage;
     }
 
+    public void deleteMessageById(Long id) {
+        if (!messageRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Message not found: " + id);
+        }
+
+        messageRepository.deleteById(id);
+    }
+
 }
